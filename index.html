@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Task Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">✔</div>
+  <h1>Task Manager</h1>
+  <p>Kelola tugas Anda dengan mudah</p>
+</header>
+
+<main class="container">
+
+  <button class="btn secondary" id="openCategoryModal">
+    ⚙ Kelola Kategori
+  </button>
+
+  <!-- ADD TASK -->
+  <section class="card">
+    <h3>• Tambah Task Baru</h3>
+
+    <input id="title" placeholder="Judul task..." />
+    <textarea id="description" placeholder="Deskripsi (opsional)..."></textarea>
+
+    <div class="row">
+      <input type="date" id="dueDate" />
+      <select id="categorySelect"></select>
+    </div>
+
+    <button class="btn primary" id="saveTask">
+      + Tambah Task
+    </button>
+  </section>
+
+  <ul id="taskList"></ul>
+</main>
+
+<!-- MODAL KATEGORI -->
+<div class="modal hidden" id="categoryModal">
+  <div class="modal-content">
+    <h2>Kelola Kategori</h2>
+
+    <ul id="categoryList"></ul>
+
+    <div class="row">
+      <input id="newCategoryName" placeholder="Nama kategori..." />
+      <input type="color" id="newCategoryColor" value="#3b82f6" />
+    </div>
+
+    <button class="btn primary" id="addCategory">+ Tambah</button>
+    <button class="btn ghost" onclick="closeModal('categoryModal')">Tutup</button>
+  </div>
+</div>
+
+<!-- MODAL EDIT TASK -->
+<div class="modal hidden" id="taskModal">
+  <div class="modal-content">
+    <h2>Edit Task</h2>
+
+    <input id="editTitle" />
+    <textarea id="editDescription"></textarea>
+
+    <div class="row">
+      <input type="date" id="editDueDate" />
+      <select id="editCategory"></select>
+    </div>
+
+    <div class="row">
+      <button class="btn primary" id="updateTask">✔ Simpan</button>
+      <button class="btn ghost" onclick="closeModal('taskModal')">✖ Batal</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/category.js"></script>
+<script src="js/task.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
